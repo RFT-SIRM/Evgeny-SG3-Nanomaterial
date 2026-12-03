@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the version and refer to the linked RFT-SIRM source projects for their respective contributions."
+title: "Evgeny-Sierpiński Tetrahedral Nanolattice (E-SG3)"
+authors:
+  - family-names: Zaprudnov
+    given-names: Evgeny
+version: 0.1.0
+date-released: 2026-12-03
+repository-code: "https://github.com/RFT-SIRM/Evgeny-SG3-Nanomaterial"
+license: "BUSL-1.1"

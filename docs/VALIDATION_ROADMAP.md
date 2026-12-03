@@ -1,0 +1,46 @@
+# Validation roadmap
+
+This roadmap defines evidence gates. It does not claim that any gate has passed.
+
+## Gate 0 — research and rights baseline
+
+- [x] Identify the public SG3 graph and related mathematical/QPU source repositories.
+- [x] Record the current evidence boundary and known prior public disclosures.
+- [x] Establish BUSL-1.1 parameters and a separate patent-rights notice.
+- [ ] Complete inventorship, ownership and chain-of-title review with counsel.
+- [ ] Decide which technical details can be disclosed after the review.
+
+## Gate 1 — geometry and CAD
+
+- [ ] Export a watertight CAD representation of each approved candidate geometry.
+- [ ] Define member radii, node fillets, shell thicknesses, clearances and minimum feature size.
+- [ ] Verify self-intersection, local thickness, manufacturability and geometric convergence.
+- [ ] Compute relative density using the Boolean-union volume, not a sum that double-counts overlaps.
+
+## Gate 2 — mechanical models
+
+- [ ] Validate element types and boundary conditions on simple reference structures.
+- [ ] Run mesh-convergence checks for linear elasticity.
+- [ ] Include geometric nonlinearity, imperfections and local buckling.
+- [ ] Add a calibrated material constitutive law and a fracture/damage model.
+- [ ] Quantify sensitivity to member diameter, node geometry and material scatter.
+
+## Gate 3 — matched-density comparison
+
+Compare approved E-SG3 candidates against octet-truss and Diamond/I-WP benchmarks at matched relative density, outer dimensions, feature scale and test conditions.
+
+Required outputs include effective modulus, peak strength, specific strength, plateau stress, energy absorption, deformation at first damage, residual load capacity after controlled damage and fracture energy. Report uncertainty intervals and boundary-condition sensitivity.
+
+## Gate 4 — manufacturing and specimen validation
+
+- [ ] Select a fabrication route and define its minimum feature size.
+- [ ] Measure shrinkage, defects, node radii and actual strut/shell thickness.
+- [ ] Image specimens before and after loading.
+- [ ] Conduct compression, tension, shear, bending and cyclic tests as appropriate.
+- [ ] Compare measured geometry and response against the validated numerical model.
+
+## Gate 5 — claims and release
+
+- [ ] Use “high-strength”, “tough”, “damage tolerant” or similar performance language only after matched-protocol measurements.
+- [ ] Keep mathematical results, numerical simulations, proposed engineering and experiments in separate evidence categories.
+- [ ] Obtain patent-counsel approval before publishing enabling technical details or commercial claims.

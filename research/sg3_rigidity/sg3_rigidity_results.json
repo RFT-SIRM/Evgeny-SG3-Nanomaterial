@@ -1,0 +1,138 @@
+{
+  "scope": "ideal central-force SG3 framework; not a strength, buckling, fracture, or material-constitutive model",
+  "levels": [
+    {
+      "level": 1,
+      "vertices": 10,
+      "edges": 24,
+      "expected_vertices": 10,
+      "expected_edges": 24,
+      "3N_minus_6": 24,
+      "rigidity_matrix_shape": [
+        24,
+        30
+      ],
+      "numerical_rank": 24,
+      "right_nullity": 6,
+      "smallest_nonrigid_singular_value": 0.7071067811865475,
+      "largest_singular_value": 2.2054773932002547,
+      "condition_number_nonrigid": 3.1190160409710597,
+      "edge_length_min": 0.49999999999999994,
+      "edge_length_max": 0.5
+    },
+    {
+      "level": 2,
+      "vertices": 34,
+      "edges": 96,
+      "expected_vertices": 34,
+      "expected_edges": 96,
+      "3N_minus_6": 96,
+      "rigidity_matrix_shape": [
+        96,
+        102
+      ],
+      "numerical_rank": 96,
+      "right_nullity": 6,
+      "smallest_nonrigid_singular_value": 0.35261349200745745,
+      "largest_singular_value": 2.3198386365299477,
+      "condition_number_nonrigid": 6.578984324516106,
+      "edge_length_min": 0.24999999999999992,
+      "edge_length_max": 0.2500000000000001
+    },
+    {
+      "level": 3,
+      "vertices": 130,
+      "edges": 384,
+      "expected_vertices": 130,
+      "expected_edges": 384,
+      "3N_minus_6": 384,
+      "rigidity_matrix_shape": [
+        384,
+        390
+      ],
+      "numerical_rank": 384,
+      "right_nullity": 6,
+      "smallest_nonrigid_singular_value": 0.1283490804461322,
+      "largest_singular_value": 2.368204703301719,
+      "condition_number_nonrigid": 18.451279082561477,
+      "edge_length_min": 0.12499999999999993,
+      "edge_length_max": 0.12500000000000006
+    }
+  ],
+  "one_bar_removal": {
+    "level": 1,
+    "bars_removed": 1,
+    "rank_after_removal": 23,
+    "right_nullity_after_removal": 7
+  },
+  "four_body_joint_certificate": {
+    "matrix_shape": [
+      18,
+      24
+    ],
+    "exact_rank": 18,
+    "minor_columns_zero_based": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "minor_determinant_exact": "-sqrt(2)/1024",
+    "minor_determinant_nonzero": true
+  },
+  "beam_volume_estimate": {
+    "assumptions": [
+      "outer regular tetrahedron edge length L",
+      "all SG3 members have length L/2^m",
+      "circular members with radius/member-length ratio alpha=0.05",
+      "sum of cylinder volumes; ignores node volume and cylinder overlap"
+    ],
+    "formula": "rho_rel ~= 36*sqrt(2)*pi*2^(-m)*alpha^2 for fixed alpha=r/member_length",
+    "levels": [
+      {
+        "level": 1,
+        "radius_over_member_length": 0.05,
+        "idealized_relative_density": 0.19992973221712654,
+        "approx_percent": 19.992973221712653
+      },
+      {
+        "level": 2,
+        "radius_over_member_length": 0.05,
+        "idealized_relative_density": 0.09996486610856327,
+        "approx_percent": 9.996486610856326
+      },
+      {
+        "level": 3,
+        "radius_over_member_length": 0.05,
+        "idealized_relative_density": 0.049982433054281634,
+        "approx_percent": 4.998243305428163
+      },
+      {
+        "level": 4,
+        "radius_over_member_length": 0.05,
+        "idealized_relative_density": 0.024991216527140817,
+        "approx_percent": 2.4991216527140816
+      },
+      {
+        "level": 5,
+        "radius_over_member_length": 0.05,
+        "idealized_relative_density": 0.012495608263570409,
+        "approx_percent": 1.2495608263570408
+      }
+    ]
+  }
+}
