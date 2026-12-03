@@ -27,7 +27,7 @@ REQUIRED_FILES = (
     "research/sg3_geometry/sg3_finite_radius.py",
     "research/sg3_geometry/requirements-cad.txt",
     "research/sg3_geometry/results.json",
-    "research/sg3_geometry/sg3_geometry_summary.svg",
+    "research/sg3_geometry/sg3_finite_radius_projection.svg",
     "research/sg3_geometry/tests/test_sg3_finite_radius.py",
     "research/sg3_geometry/beam_frame_screen.py",
     "research/sg3_geometry/README_beam_frame.md",

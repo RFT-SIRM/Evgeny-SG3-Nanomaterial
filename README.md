@@ -139,7 +139,7 @@ A finite-radius E-SG3-T reference geometry now supplements the ideal graph-rigid
 
 Two mechanical screens are provided. The central-force axial model gives normalized directional stiffness ratios E_x/E = 0.0166608, 0.00416520 and 0.00104130 at levels 1–3. A separate rigid-jointed Euler–Bernoulli frame model, including axial extension, bending and torsion, gives E_x/E = 0.0170191, 0.00427174 and 0.00107012 for the same levels. Both are finite-cell reduced-order models, not continuum homogenization or measured material properties.
 
-![E-SG3 finite-radius geometry screening summary](research/sg3_geometry/sg3_geometry_summary.svg)
+![E-SG3 finite-radius geometry screening summary](research/sg3_geometry/sg3_finite_radius_projection.svg)
 
 ![Axial-only versus rigid-jointed frame screening](research/sg3_geometry/beam_frame_summary.svg)
 
