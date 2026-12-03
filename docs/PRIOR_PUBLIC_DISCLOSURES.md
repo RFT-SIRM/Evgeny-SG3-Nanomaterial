@@ -24,6 +24,10 @@ The following materials are included in the initial E-SG3 public commit:
 
 The GitHub commit timestamp should be treated as the public-release record for these specific files. This register must be updated for subsequent technical disclosures.
 
+## Subsequent technical disclosure — graded-interface screening
+
+The 3 December 2026 E-SG3 update publishes a first-pass one-dimensional normal-incidence acoustic transfer-matrix screen, the selected reference material inputs, a hypothetical eight-step logarithmic impedance profile, its numerical reflection/transmission outputs, SVG figures and a data-driven SEA calculation routine. The disclosure is a screening method and parameterized study, not an enabling specification of a qualified protective laminate or a measured E-SG3 material. The exact release commit is recorded in the Git history.
+
 ## Interpretation
 
 The SG3 graph, its recursive tetrahedral construction, and the linked ideal graph/QPU formulations must be treated as existing public disclosures. This project does not claim novelty in those previously published facts or source materials.

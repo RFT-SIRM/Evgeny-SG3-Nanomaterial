@@ -19,6 +19,10 @@ This roadmap defines evidence gates. It does not claim that any gate has passed.
 
 ## Gate 2 — mechanical models
 
+- [x] Implement a first-pass 1D normal-incidence linear-acoustic transfer-matrix screen for a parameterized graded impedance profile.
+- [ ] Homogenize directional effective density, stiffness, wave speed and attenuation from an actual finite-radius E-SG3 geometry.
+- [ ] Replace the small-strain UHMWPE proxy with measured dynamic properties for the selected backing grade and layup.
+
 - [ ] Validate element types and boundary conditions on simple reference structures.
 - [ ] Run mesh-convergence checks for linear elasticity.
 - [ ] Include geometric nonlinearity, imperfections and local buckling.

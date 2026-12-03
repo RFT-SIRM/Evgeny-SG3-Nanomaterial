@@ -1,0 +1,185 @@
+{
+  "title": "E-SG3 graded-interface first-pass screening",
+  "model_class": "1D, normal-incidence, linear, lossless longitudinal-wave transfer matrix",
+  "status": "screening only; effective E-SG3 properties not measured or homogenized",
+  "normalization": "q = f*D/c_front; D is total synthetic graded-layer thickness",
+  "gradient": "8 equal-thickness sublayers; logarithmic interpolation of target impedance and wave speed",
+  "interpretation": [
+    "A reduction in reflected energy in this model means increased transmission into the backing half-space, not absorption.",
+    "At q -> 0 the finite transition approaches the abrupt-interface result.",
+    "The gradient profile is a mathematical target and is not derived from SG3 strut geometry or relative density.",
+    "No SEA is reported because no measured E-SG3 compression stress-strain curve or measured specimen density is available.",
+    "The UHMWPE cases are broad small-strain isotropic proxies; polymer rate dependence and laminate anisotropy are not represented.",
+    "This is not a ballistic, hypervelocity, blast, fracture, delamination or protective-performance prediction."
+  ],
+  "sources": [
+    {
+      "citation": "Brennan, Golt & Ivill, DEVCOM ARL-TR-9130 (Dec 2020), Table 1",
+      "url": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-9130.pdf"
+    },
+    {
+      "citation": "Mamun, Winey & Gupta, Material Model for 6061-T6 Aluminum for Use in Wave Propagation Simulations, WSU ISP Internal Report (Nov 2006)",
+      "url": "https://shock.wsu.edu/documents/2025/03/06-01-internal-report.pdf"
+    },
+    {
+      "citation": "Vadivel, Development of New Multiscale Polymer Composites for Water Lubricated Tribological Contacts, Lule\u00e5 University of Technology doctoral thesis (2021), Table 1.2",
+      "url": "https://www.diva-portal.org/smash/get/diva2%3A1543004/FULLTEXT01.pdf"
+    },
+    {
+      "citation": "Shinde et al., Towards an Ideal Energy Absorber, JMMP 6(6), 140 (2022)",
+      "url": "https://doi.org/10.3390/jmmp6060140"
+    },
+    {
+      "citation": "An Analytical Study of a Periodic Multilayered Medium, ACOUSTICS 2017",
+      "url": "https://www.acoustics.asn.au/conference_proceedings/AAS2017/papers/p45.pdf"
+    }
+  ],
+  "comparisons": [
+    {
+      "front": {
+        "name": "B4C sintered",
+        "density_kg_m3": 2500.0,
+        "longitudinal_speed_m_s": 14500.0,
+        "basis": "ARL-TR-9130 table 1: density 2.50 g/cm3; longitudinal velocity 14.5 km/s",
+        "source": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-9130.pdf",
+        "caveat": "",
+        "impedance_MRayl": 36.25
+      },
+      "backing": {
+        "name": "6061-T6 aluminum",
+        "density_kg_m3": 2700.0,
+        "longitudinal_speed_m_s": 6430.0,
+        "basis": "WSU ISP internal report: measured density 2.70 +/- 0.02 g/cm3 and longitudinal speed 6.43 +/- 0.02 km/s",
+        "source": "https://shock.wsu.edu/documents/2025/03/06-01-internal-report.pdf",
+        "caveat": "",
+        "impedance_MRayl": 17.361
+      },
+      "gradient": {
+        "kind": "synthetic logarithmic impedance/speed bridge",
+        "n_layers": 8,
+        "thickness": "dimensionless total thickness D; equal sublayer thickness D/N",
+        "effective_properties_measured": false
+      },
+      "abrupt_interface_reflection_energy_fraction": 0.12413953575356268,
+      "at_q_equals_1": {
+        "q_fD_over_c_front": 1.0,
+        "abrupt_reflection_energy_fraction": 0.12413953575356268,
+        "graded_reflection_energy_fraction": 0.0024370153117314647,
+        "graded_transmission_energy_fraction": 0.9975629846882681
+      },
+      "graded_band_mean_reflection_energy_fraction_q_0p25_to_qmax": 0.0034900804046763744,
+      "max_lossless_energy_balance_error": 1.1102230246251565e-15
+    },
+    {
+      "front": {
+        "name": "SiC sintered",
+        "density_kg_m3": 3180.0,
+        "longitudinal_speed_m_s": 12000.0,
+        "basis": "ARL-TR-9130 table 1: density 3.18 g/cm3; longitudinal velocity 12.0 km/s",
+        "source": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-9130.pdf",
+        "caveat": "The report's tabulated impedance (37.5 MRayl) differs slightly from rho*c (38.16 MRayl); this model recomputes Z=rho*c.",
+        "impedance_MRayl": 38.16
+      },
+      "backing": {
+        "name": "6061-T6 aluminum",
+        "density_kg_m3": 2700.0,
+        "longitudinal_speed_m_s": 6430.0,
+        "basis": "WSU ISP internal report: measured density 2.70 +/- 0.02 g/cm3 and longitudinal speed 6.43 +/- 0.02 km/s",
+        "source": "https://shock.wsu.edu/documents/2025/03/06-01-internal-report.pdf",
+        "caveat": "",
+        "impedance_MRayl": 17.361
+      },
+      "gradient": {
+        "kind": "synthetic logarithmic impedance/speed bridge",
+        "n_layers": 8,
+        "thickness": "dimensionless total thickness D; equal sublayer thickness D/N",
+        "effective_properties_measured": false
+      },
+      "abrupt_interface_reflection_energy_fraction": 0.1403364061193023,
+      "at_q_equals_1": {
+        "q_fD_over_c_front": 1.0,
+        "abrupt_reflection_energy_fraction": 0.1403364061193023,
+        "graded_reflection_energy_fraction": 0.00047138516165403543,
+        "graded_transmission_energy_fraction": 0.9995286148383464
+      },
+      "graded_band_mean_reflection_energy_fraction_q_0p25_to_qmax": 0.0023872380045665267,
+      "max_lossless_energy_balance_error": 1.1102230246251565e-15
+    },
+    {
+      "front": {
+        "name": "B4C sintered",
+        "density_kg_m3": 2500.0,
+        "longitudinal_speed_m_s": 14500.0,
+        "basis": "ARL-TR-9130 table 1: density 2.50 g/cm3; longitudinal velocity 14.5 km/s",
+        "source": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-9130.pdf",
+        "caveat": "",
+        "impedance_MRayl": 36.25
+      },
+      "backing": {
+        "name": "UHMWPE isotropic proxy (E=0.8 GPa)",
+        "density_kg_m3": 935.0,
+        "longitudinal_speed_m_s": 1988.9077799648235,
+        "basis": "Derived from typical specific gravity 0.93-0.94, nu=0.46 and tensile modulus 0.8-1.6 GPa",
+        "source": "https://www.diva-portal.org/smash/get/diva2%3A1543004/FULLTEXT01.pdf",
+        "caveat": "Illustrative small-strain isotropic proxy only; not a measured high-rate longitudinal velocity or a Dyneema laminate model.",
+        "impedance_MRayl": 1.85962877426711
+      },
+      "gradient": {
+        "kind": "synthetic logarithmic impedance/speed bridge",
+        "n_layers": 8,
+        "thickness": "dimensionless total thickness D; equal sublayer thickness D/N",
+        "effective_properties_measured": false
+      },
+      "abrupt_interface_reflection_energy_fraction": 0.8143372311140054,
+      "at_q_equals_1": {
+        "q_fD_over_c_front": 1.0,
+        "abrupt_reflection_energy_fraction": 0.8143372311140054,
+        "graded_reflection_energy_fraction": 0.022594102130659755,
+        "graded_transmission_energy_fraction": 0.9774058978693406
+      },
+      "graded_band_mean_reflection_energy_fraction_q_0p25_to_qmax": 0.14281613835123655,
+      "max_lossless_energy_balance_error": 1.1102230246251565e-15
+    },
+    {
+      "front": {
+        "name": "B4C sintered",
+        "density_kg_m3": 2500.0,
+        "longitudinal_speed_m_s": 14500.0,
+        "basis": "ARL-TR-9130 table 1: density 2.50 g/cm3; longitudinal velocity 14.5 km/s",
+        "source": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-9130.pdf",
+        "caveat": "",
+        "impedance_MRayl": 36.25
+      },
+      "backing": {
+        "name": "UHMWPE isotropic proxy (E=1.6 GPa)",
+        "density_kg_m3": 935.0,
+        "longitudinal_speed_m_s": 2812.740356735617,
+        "basis": "Upper-end derived proxy from the same typical-property range",
+        "source": "https://www.diva-portal.org/smash/get/diva2%3A1543004/FULLTEXT01.pdf",
+        "caveat": "Illustrative small-strain isotropic proxy only; not a measured high-rate longitudinal velocity or a Dyneema laminate model.",
+        "impedance_MRayl": 2.6299122335478016
+      },
+      "gradient": {
+        "kind": "synthetic logarithmic impedance/speed bridge",
+        "n_layers": 8,
+        "thickness": "dimensionless total thickness D; equal sublayer thickness D/N",
+        "effective_properties_measured": false
+      },
+      "abrupt_interface_reflection_energy_fraction": 0.7477340088402002,
+      "at_q_equals_1": {
+        "q_fD_over_c_front": 1.0,
+        "abrupt_reflection_energy_fraction": 0.7477340088402002,
+        "graded_reflection_energy_fraction": 0.17100549982947835,
+        "graded_transmission_energy_fraction": 0.8289945001705218
+      },
+      "graded_band_mean_reflection_energy_fraction_q_0p25_to_qmax": 0.1047941125813206,
+      "max_lossless_energy_balance_error": 9.992007221626409e-16
+    }
+  ],
+  "sea": {
+    "status": "NOT COMPUTED",
+    "reason": "No measured stress-strain curve and measured density for an E-SG3 specimen are available.",
+    "equation": "SEA = integral_0^epsD sigma(eps) d(eps) / rho",
+    "required_input": "CSV with engineering strain and measured compressive stress_MPa, specimen bulk density_kg_m3, and explicitly chosen densification_strain."
+  }
+}

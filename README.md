@@ -121,3 +121,14 @@ These projects provide mathematical and computational context. Their theorems do
 E-SG3 is currently a **preliminary computational research concept**. No specimen has been fabricated or measured. No finite-element qualification, patent application number, filing date or granted patent is asserted. The recommended next gate is a dimensioned CAD model followed by mesh-converged mechanical comparisons at matched relative density.
 
 For citation details, see [`CITATION.cff`](CITATION.cff). For the sequence of project changes, see [`CHANGELOG.md`](CHANGELOG.md).
+
+
+## 9. Graded-interface screening
+
+A first-pass one-dimensional acoustic study screens a hypothetical graded transition between a ceramic face layer and a backing medium. It uses a lossless, normal-incidence, linear longitudinal-wave model; the transition is a mathematical impedance target, not an effective-property result derived from SG3 geometry.
+
+![Conceptual E-SG3 graded interface](research/graded_interface/graded_stack_concept.svg)
+
+![Normal-incidence reflected-energy screening](research/graded_interface/reflection_screening.svg)
+
+The screening compares a direct ceramic/backing interface with an eight-step logarithmic target profile. Reduced reflection means more wave energy is transmitted into the backing in this lossless model; it does **not** mean that the energy is absorbed. SEA is not calculated without an experimental compression curve and measured specimen density. See [`research/graded_interface/README.md`](research/graded_interface/README.md) for data provenance, equations, results and limitations. This is not a ballistic, shock, fracture, delamination or protective-performance prediction.

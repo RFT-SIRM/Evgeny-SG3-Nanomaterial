@@ -16,6 +16,13 @@ REQUIRED_FILES = (
     "research/sg3_rigidity/sg3_rigidity_results.json",
     "research/sg3_rigidity/sg3_level1_topology.svg",
     "research/sg3_rigidity/tests/test_rigidity_audit.py",
+    "research/graded_interface/README.md",
+    "research/graded_interface/layered_impedance.py",
+    "research/graded_interface/results.json",
+    "research/graded_interface/reflection_screening.svg",
+    "research/graded_interface/graded_stack_concept.svg",
+    "research/graded_interface/SEA_COMPRESSION_CURVE_TEMPLATE.csv",
+    "research/graded_interface/tests/test_layered_impedance.py",
     ".github/workflows/ci.yml",
 )
 REQUIRED_TEXT = {

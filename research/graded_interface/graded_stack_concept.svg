@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
+<rect width="1200" height="430" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#1c2634">E-SG3 graded-interface concept — not to scale</text>
+<text x="600" y="72" text-anchor="middle" font-family="Arial" font-size="14" fill="#667085">Conceptual stack for model definition; no qualified geometry, thickness or material specification</text>
+<text x="192" y="112" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#9a3412">Incident longitudinal wave</text>
+<text x="927" y="112" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#166534">Transmitted wave into backing</text>
+<g transform="translate(70,125)">
+<rect x="0" y="0" width="245" height="150" rx="8" fill="#b9c8d9" stroke="#334155" stroke-width="2"/>
+<text x="122" y="55" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#182433">Ceramic face</text>
+<text x="122" y="84" text-anchor="middle" font-family="Arial" font-size="16" fill="#182433">B₄C / SiC</text>
+<text x="122" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#344054">Input half-space in model</text>
+<g transform="translate(285,0)">
+<rect x="0" y="0" width="400" height="150" rx="8" fill="#f7f8fa" stroke="#334155" stroke-width="2"/>
+<rect x="1" y="1" width="50" height="148" fill="#b4c9d9"/>
+<rect x="51" y="1" width="50" height="148" fill="#c4d4d9"/>
+<rect x="101" y="1" width="50" height="148" fill="#d2ded2"/>
+<rect x="151" y="1" width="50" height="148" fill="#dce1c5"/>
+<rect x="201" y="1" width="50" height="148" fill="#e9dfb8"/>
+<rect x="251" y="1" width="50" height="148" fill="#ead0aa"/>
+<rect x="301" y="1" width="49" height="148" fill="#e9bd9e"/>
+<rect x="350" y="1" width="49" height="148" fill="#e6a993"/>
+<text x="200" y="55" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#182433">Graded transition</text>
+<text x="200" y="84" text-anchor="middle" font-family="Arial" font-size="16" fill="#344054">E-SG3 effective medium?</text>
+<text x="200" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#344054">8 hypothetical impedance steps</text>
+</g>
+<g transform="translate(715,0)">
+<rect x="0" y="0" width="285" height="150" rx="8" fill="#e4d2c9" stroke="#334155" stroke-width="2"/>
+<text x="142" y="55" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#182433">Backing</text>
+<text x="142" y="84" text-anchor="middle" font-family="Arial" font-size="16" fill="#344054">6061-T6 / UHMWPE</text>
+<text x="142" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#344054">Semi-infinite load in model</text>
+</g>
+<path d="M 122 0 L 122 20 M 112 12 L 122 22 L 132 12" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>
+<path d="M 857 0 L 857 20 M 847 12 L 857 22 L 867 12" fill="none" stroke="#247c68" stroke-width="4" stroke-linecap="round"/>
+</g>
+<text x="600" y="340" text-anchor="middle" font-family="Arial" font-size="14" fill="#475467">The transition is currently a mathematical impedance profile, not a homogenized SG3 result.</text>
+<text x="600" y="365" text-anchor="middle" font-family="Arial" font-size="14" fill="#475467">The 1D model excludes shear, lateral dispersion, damage, fracture, delamination and shock nonlinearity.</text>
+</svg>

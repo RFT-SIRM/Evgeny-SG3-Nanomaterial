@@ -2,6 +2,13 @@
 
 All notable project-publication changes are recorded here.
 
+## 0.3.0 — 2026-12-03
+
+- Add a reproducible 1D normal-incidence acoustic impedance screening model for a hypothetical graded interface.
+- Record sourced B4C, SiC and 6061-T6 screening inputs plus an explicitly uncertain UHMWPE small-strain proxy.
+- Add reflected/transmitted-energy outputs, SVG figures and regression tests.
+- Add a measured-curve SEA calculator; no E-SG3 SEA value is claimed without specimen data.
+
 ## 0.2.0 — 2026-12-03
 
 - Establish public E-SG3 project landing page and evidence boundaries.

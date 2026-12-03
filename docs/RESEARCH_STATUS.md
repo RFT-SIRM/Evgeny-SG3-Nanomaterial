@@ -17,6 +17,12 @@ Investigate an SG3-derived tetrahedral architecture as a candidate platform for 
 
 These are graph-theoretic and kinematic calculations. The inductive all-level argument is not yet Lean-formalized or independently reviewed. The density estimate excludes node volumes, fillets, shell surfaces and member overlaps.
 
+## Additional graded-interface screening (3 December 2026)
+
+A reproducible 1D normal-incidence, lossless, linear-acoustic transfer-matrix screen now compares abrupt ceramic/backing interfaces with a hypothetical eight-step logarithmic impedance bridge. The model uses published B4C, SiC and 6061-T6 reference inputs, plus a clearly labelled small-strain UHMWPE proxy interval. It reports reflected and transmitted wave energy only. The bridge is not homogenized from the SG3 graph, and lower reflection is not energy absorption.
+
+A separate SEA routine is available for later measured compression curves. **SEA remains uncomputed** because no E-SG3 specimen stress-strain curve or measured bulk density exists. The model is not a ballistic, shock, fracture or delamination simulation.
+
 ## Evidence not yet established
 
 - CAD with finite member radii, fillets, shells and manufacturing tolerances.
