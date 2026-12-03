@@ -2,6 +2,15 @@
 
 All notable project-publication changes are recorded here.
 
+## 0.4.0 — 2026-12-03
+
+- Add finite-radius E-SG3-T reference CAD modelling for levels 1–3 using cylindrical members, spherical node caps, Boolean union and tetrahedron clipping.
+- Record CAD union relative densities, geometric clearances and STEP/STL round-trip validation.
+- Add corner-condensed pin-jointed axial-truss and rigid-jointed Euler–Bernoulli frame screening with regression tests.
+- Add CAD relative-density-matched variants near 20% for levels 1 and 2.
+- Add a 150 nm feature-size and published-parent-material scenario, explicitly limited to a scale/constitutive-input comparison.
+
+
 ## 0.3.0 — 2026-12-03
 
 - Add a reproducible 1D normal-incidence acoustic impedance screening model for a hypothetical graded interface.

@@ -1,0 +1,547 @@
+{
+  "title": "E-SG3-T finite-radius geometry and axial-truss screening",
+  "status": "parameterised reference geometry; not a validated material or continuum FEM",
+  "source_geometry": "recursive SG3 graph; unit-edge regular tetrahedron embedding",
+  "assumptions": {
+    "outer_edge_in_cad_files_mm": 1.0,
+    "strut_radius_over_member_length_alpha": 0.05,
+    "strut_diameter_over_member_length": 0.1,
+    "node_geometry": "spherical node caps with radius equal to strut radius",
+    "outer_boundary": "Boolean intersection with the parent regular tetrahedron",
+    "truss_model": "pin-jointed, central-force axial members; no bending, torsion, buckling or damage",
+    "material_properties": "no elastic modulus, strength or failure law assigned",
+    "density_interpretation": "exact CAD union volume divided by parent tetrahedron volume for the stated cylinder+sphere geometry"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "vertices": 10,
+      "members": 24,
+      "member_length_over_outer_edge": 0.5,
+      "min_member_length_over_outer_edge": 0.49999999999999994,
+      "max_member_length_over_outer_edge": 0.5,
+      "clearance": {
+        "reference_edge_length": 0.5,
+        "minimum_nonincident_edge_axis_gap": 0.35355339059327373,
+        "minimum_nonincident_edge_axis_gap_over_edge_length": 0.7071067811865475,
+        "closest_nonincident_edge_pair": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "minimum_nonincident_node_to_edge_gap_over_edge_length": 0.8660254037844385,
+        "closest_node_to_edge": {
+          "node": 3,
+          "edge": [
+            2,
+            8
+          ]
+        },
+        "minimum_nonadjacent_node_spacing_over_edge_length": 1.4142135623730951,
+        "closest_nonadjacent_node_pair": [
+          1,
+          8
+        ],
+        "maximum_alpha_before_any_unintended_capsule_contact": 0.35355339059327373,
+        "selected_alpha": 0.05,
+        "selected_alpha_fraction_of_contact_limit": 0.14142135623730953
+      },
+      "pin_jointed_truss": {
+        "model": "pin-jointed central-force axial bars; spherical nodes do not add bending stiffness",
+        "boundary_condition": "affine small-strain displacement imposed at four outer tetrahedron corners; all other graph vertices statically condensed",
+        "alpha_radius_over_member_length": 0.05,
+        "corner_vertex_indices": [
+          0,
+          4,
+          7,
+          9
+        ],
+        "internal_dof_min_eigenvalue_over_E_L": 0.001499977018580405,
+        "C_over_E_engineering_voigt_order": [
+          "exx",
+          "eyy",
+          "ezz",
+          "gamma_yz",
+          "gamma_xz",
+          "gamma_xy"
+        ],
+        "C_over_E": [
+          [
+            0.020826013772617353,
+            0.006942004590872448,
+            0.005553603672697954,
+            0.0019634954084936196,
+            -1.2649670687637834e-18,
+            -4.599880250050122e-19
+          ],
+          [
+            0.006942004590872448,
+            0.020826013772617332,
+            0.005553603672697955,
+            -0.0019634954084936204,
+            -7.125981796293733e-19,
+            -2.6989400759287416e-18
+          ],
+          [
+            0.005553603672697954,
+            0.005553603672697955,
+            0.022214414690791835,
+            1.8708816933102866e-18,
+            2.4222906487471838e-18,
+            -1.488586472973552e-19
+          ],
+          [
+            0.0019634954084936196,
+            -0.0019634954084936204,
+            1.8708816933102866e-18,
+            0.005553603672697956,
+            7.454937191518723e-19,
+            -2.377807869326018e-19
+          ],
+          [
+            -1.2649670687637834e-18,
+            -7.125981796293733e-19,
+            2.4222906487471838e-18,
+            7.454937191518723e-19,
+            0.005553603672697959,
+            0.0019634954084936204
+          ],
+          [
+            -4.599880250050122e-19,
+            -2.6989400759287416e-18,
+            -1.488586472973552e-19,
+            -2.377807869326018e-19,
+            0.0019634954084936204,
+            0.006942004590872445
+          ]
+        ],
+        "C_over_E_eigenvalues": [
+          0.004165202754523468,
+          0.00471285572584202,
+          0.008330405509046936,
+          0.014724757128600819,
+          0.01666081101809387,
+          0.03332162203618773
+        ],
+        "Young_modulus_over_parent_solid_E_xyz": [
+          0.016660811018093885,
+          0.016660811018093868,
+          0.019992973221712656
+        ],
+        "shear_modulus_over_parent_solid_E_yz_xz_xy": [
+          0.0049982433054281605,
+          0.004998243305428162,
+          0.0062478041317852
+        ],
+        "Poisson_ratios": {
+          "nu_12": 0.33333333333333365,
+          "nu_13": 0.16666666666666638,
+          "nu_21": 0.3333333333333332,
+          "nu_23": 0.16666666666666666,
+          "nu_31": 0.1999999999999996,
+          "nu_32": 0.20000000000000015
+        },
+        "stiffness_condition_number": 7.9999999999999964
+      },
+      "literature_feature_scale_scenario": {
+        "target_member_diameter_nm": 150.0,
+        "outer_edge_um": 2.9999999999999996,
+        "member_length_um": 1.4999999999999998,
+        "member_radius_nm": 75.0,
+        "node_diameter_nm": 150.0,
+        "parent_tetrahedron_volume_um3": 3.181980515339463,
+        "solid_volume_um3": 0.19831521054067694,
+        "estimated_mass_pg_at_literature_HEC_density": 0.9816602921763509
+      },
+      "cad": {
+        "solid_valid": true,
+        "solid_count": 1,
+        "solid_volume_mm3": 0.00734500779780285,
+        "parent_tetrahedron_volume_mm3": 0.11785113019775789,
+        "relative_density": 0.062324457860333596,
+        "surface_area_mm2": 1.1014944764157888,
+        "step_reimport_volume_relative_error": 3.2826506633460276e-06,
+        "stl_mesh_volume_relative_error": 3.440962675838232e-05,
+        "stl_mesh_watertight": true,
+        "stl_vertex_count": 4066,
+        "stl_face_count": 8188,
+        "step_file": "e_sg3_t_level1_L1mm.step",
+        "stl_file": "e_sg3_t_level1_L1mm.stl",
+        "step_bytes": 252896,
+        "stl_bytes": 409484
+      }
+    },
+    {
+      "level": 2,
+      "vertices": 34,
+      "members": 96,
+      "member_length_over_outer_edge": 0.25,
+      "min_member_length_over_outer_edge": 0.24999999999999992,
+      "max_member_length_over_outer_edge": 0.2500000000000001,
+      "clearance": {
+        "reference_edge_length": 0.25,
+        "minimum_nonincident_edge_axis_gap": 0.17677669529663684,
+        "minimum_nonincident_edge_axis_gap_over_edge_length": 0.7071067811865474,
+        "closest_nonincident_edge_pair": [
+          [
+            20,
+            22
+          ],
+          [
+            24,
+            25
+          ]
+        ],
+        "minimum_nonincident_node_to_edge_gap_over_edge_length": 0.8660254037844384,
+        "closest_node_to_edge": {
+          "node": 24,
+          "edge": [
+            20,
+            22
+          ]
+        },
+        "minimum_nonadjacent_node_spacing_over_edge_length": 0.9999999999999998,
+        "closest_nonadjacent_node_pair": [
+          8,
+          21
+        ],
+        "maximum_alpha_before_any_unintended_capsule_contact": 0.3535533905932737,
+        "selected_alpha": 0.05,
+        "selected_alpha_fraction_of_contact_limit": 0.14142135623730956
+      },
+      "pin_jointed_truss": {
+        "model": "pin-jointed central-force axial bars; spherical nodes do not add bending stiffness",
+        "boundary_condition": "affine small-strain displacement imposed at four outer tetrahedron corners; all other graph vertices statically condensed",
+        "alpha_radius_over_member_length": 0.05,
+        "corner_vertex_indices": [
+          0,
+          13,
+          24,
+          33
+        ],
+        "internal_dof_min_eigenvalue_over_E_L": 0.00011013129121366552,
+        "C_over_E_engineering_voigt_order": [
+          "exx",
+          "eyy",
+          "ezz",
+          "gamma_yz",
+          "gamma_xz",
+          "gamma_xy"
+        ],
+        "C_over_E": [
+          [
+            0.00520650344315434,
+            0.0017355011477181129,
+            0.0013884009181744884,
+            0.0004908738521234048,
+            -8.624775468843977e-20,
+            -1.1212208109497173e-18
+          ],
+          [
+            0.0017355011477181129,
+            0.005206503443154334,
+            0.0013884009181744878,
+            -0.0004908738521234059,
+            -1.0810550058044066e-18,
+            2.4025189449259512e-20
+          ],
+          [
+            0.0013884009181744884,
+            0.0013884009181744878,
+            0.0055536036726979605,
+            5.93930739355193e-19,
+            1.973919680472002e-18,
+            -2.385792053669069e-19
+          ],
+          [
+            0.0004908738521234048,
+            -0.0004908738521234059,
+            5.93930739355193e-19,
+            0.0013884009181744897,
+            8.205131693476557e-19,
+            -2.1558194307999022e-19
+          ],
+          [
+            -8.624775468843977e-20,
+            -1.0810550058044066e-18,
+            1.973919680472002e-18,
+            8.205131693476557e-19,
+            0.0013884009181744912,
+            0.000490873852123405
+          ],
+          [
+            -1.1212208109497173e-18,
+            2.4025189449259512e-20,
+            -2.385792053669069e-19,
+            -2.1558194307999022e-19,
+            0.000490873852123405,
+            0.0017355011477181127
+          ]
+        ],
+        "C_over_E_eigenvalues": [
+          0.0010413006886308685,
+          0.0011782139314605062,
+          0.002082601377261735,
+          0.003681189282150207,
+          0.004165202754523473,
+          0.008330405509046936
+        ],
+        "Young_modulus_over_parent_solid_E_xyz": [
+          0.004165202754523473,
+          0.004165202754523467,
+          0.004998243305428167
+        ],
+        "shear_modulus_over_parent_solid_E_yz_xz_xy": [
+          0.0012495608263570408,
+          0.0012495608263570425,
+          0.0015619510329463017
+        ],
+        "Poisson_ratios": {
+          "nu_12": 0.33333333333333387,
+          "nu_13": 0.1666666666666663,
+          "nu_21": 0.3333333333333333,
+          "nu_23": 0.16666666666666638,
+          "nu_31": 0.1999999999999995,
+          "nu_32": 0.19999999999999993
+        },
+        "stiffness_condition_number": 7.9999999999999885
+      },
+      "literature_feature_scale_scenario": {
+        "target_member_diameter_nm": 150.0,
+        "outer_edge_um": 5.999999999999999,
+        "member_length_um": 1.4999999999999998,
+        "member_radius_nm": 75.0,
+        "node_diameter_nm": 150.0,
+        "parent_tetrahedron_volume_um3": 25.455844122715703,
+        "solid_volume_um3": 1.1186446002210835,
+        "estimated_mass_pg_at_literature_HEC_density": 5.537290771094363
+      },
+      "cad": {
+        "solid_valid": true,
+        "solid_count": 1,
+        "solid_volume_mm3": 0.00517891018620872,
+        "parent_tetrahedron_volume_mm3": 0.11785113019775789,
+        "relative_density": 0.04394451014189127,
+        "surface_area_mm2": 1.2672555679670696,
+        "step_reimport_volume_relative_error": 2.663308481421604e-05,
+        "stl_mesh_volume_relative_error": 1.947485968526836e-05,
+        "stl_mesh_watertight": true,
+        "stl_vertex_count": 20449,
+        "stl_face_count": 41146,
+        "step_file": "e_sg3_t_level2_L1mm.step",
+        "stl_file": "e_sg3_t_level2_L1mm.stl",
+        "step_bytes": 1095574,
+        "stl_bytes": 2057384
+      }
+    },
+    {
+      "level": 3,
+      "vertices": 130,
+      "members": 384,
+      "member_length_over_outer_edge": 0.125,
+      "min_member_length_over_outer_edge": 0.12499999999999993,
+      "max_member_length_over_outer_edge": 0.12500000000000006,
+      "clearance": {
+        "reference_edge_length": 0.125,
+        "minimum_nonincident_edge_axis_gap": 0.08838834764831838,
+        "minimum_nonincident_edge_axis_gap_over_edge_length": 0.707106781186547,
+        "closest_nonincident_edge_pair": [
+          [
+            69,
+            72
+          ],
+          [
+            74,
+            75
+          ]
+        ],
+        "minimum_nonincident_node_to_edge_gap_over_edge_length": 0.866025403784438,
+        "closest_node_to_edge": {
+          "node": 104,
+          "edge": [
+            107,
+            123
+          ]
+        },
+        "minimum_nonadjacent_node_spacing_over_edge_length": 0.9999999999999991,
+        "closest_nonadjacent_node_pair": [
+          118,
+          124
+        ],
+        "maximum_alpha_before_any_unintended_capsule_contact": 0.3535533905932735,
+        "selected_alpha": 0.05,
+        "selected_alpha_fraction_of_contact_limit": 0.14142135623730961
+      },
+      "pin_jointed_truss": {
+        "model": "pin-jointed central-force axial bars; spherical nodes do not add bending stiffness",
+        "boundary_condition": "affine small-strain displacement imposed at four outer tetrahedron corners; all other graph vertices statically condensed",
+        "alpha_radius_over_member_length": 0.05,
+        "corner_vertex_indices": [
+          0,
+          46,
+          89,
+          129
+        ],
+        "internal_dof_min_eigenvalue_over_E_L": 7.264284383376318e-06,
+        "C_over_E_engineering_voigt_order": [
+          "exx",
+          "eyy",
+          "ezz",
+          "gamma_yz",
+          "gamma_xz",
+          "gamma_xy"
+        ],
+        "C_over_E": [
+          [
+            0.0013016258607885759,
+            0.0004338752869295292,
+            0.0003471002295436208,
+            0.00012271846303085106,
+            -1.32246557188941e-18,
+            1.1787193140753437e-18
+          ],
+          [
+            0.0004338752869295292,
+            0.0013016258607885787,
+            0.0003471002295436205,
+            -0.00012271846303085133,
+            -8.758804914010315e-19,
+            -2.6716804626787784e-18
+          ],
+          [
+            0.0003471002295436208,
+            0.0003471002295436205,
+            0.0013884009181744925,
+            3.9222781590410166e-20,
+            1.5590406073098084e-18,
+            -5.778658740557483e-19
+          ],
+          [
+            0.00012271846303085106,
+            -0.00012271846303085133,
+            3.9222781590410166e-20,
+            0.0003471002295436219,
+            -6.421551051380503e-20,
+            1.6898140968943126e-20
+          ],
+          [
+            -1.32246557188941e-18,
+            -8.758804914010315e-19,
+            1.5590406073098084e-18,
+            -6.421551051380503e-20,
+            0.0003471002295436229,
+            0.00012271846303085114
+          ],
+          [
+            1.1787193140753437e-18,
+            -2.6716804626787784e-18,
+            -5.778658740557483e-19,
+            1.6898140968943126e-20,
+            0.00012271846303085114,
+            0.0004338752869295266
+          ]
+        ],
+        "C_over_E_eigenvalues": [
+          0.00026032517215771685,
+          0.00029455348286512535,
+          0.0005206503443154327,
+          0.0009202973205375447,
+          0.001041300688630869,
+          0.002082601377261729
+        ],
+        "Young_modulus_over_parent_solid_E_xyz": [
+          0.0010413006886308583,
+          0.0010413006886308607,
+          0.0012495608263570445
+        ],
+        "shear_modulus_over_parent_solid_E_yz_xz_xy": [
+          0.0003123902065892594,
+          0.00031239020658926063,
+          0.00039048775823657397
+        ],
+        "Poisson_ratios": {
+          "nu_12": 0.33333333333333653,
+          "nu_13": 0.16666666666666485,
+          "nu_21": 0.33333333333333726,
+          "nu_23": 0.16666666666666433,
+          "nu_31": 0.20000000000000015,
+          "nu_32": 0.19999999999999907
+        },
+        "stiffness_condition_number": 7.999999999999979
+      },
+      "literature_feature_scale_scenario": {
+        "target_member_diameter_nm": 150.0,
+        "outer_edge_um": 11.999999999999998,
+        "member_length_um": 1.4999999999999998,
+        "member_radius_nm": 75.0,
+        "node_diameter_nm": 150.0,
+        "parent_tetrahedron_volume_um3": 203.64675298172563,
+        "solid_volume_um3": 5.5766066684377495,
+        "estimated_mass_pg_at_literature_HEC_density": 27.604203008766863
+      },
+      "cad": {
+        "solid_valid": true,
+        "solid_count": 1,
+        "solid_volume_mm3": 0.003227202933123698,
+        "parent_tetrahedron_volume_mm3": 0.11785113019775789,
+        "relative_density": 0.027383724939322604,
+        "surface_area_mm2": 1.3800374203240626,
+        "step_reimport_volume_relative_error": 6.756204668980902e-05,
+        "stl_mesh_volume_relative_error": 4.27301950755648e-05,
+        "stl_mesh_watertight": true,
+        "stl_vertex_count": 98274,
+        "stl_face_count": 197564,
+        "step_file": "e_sg3_t_level3_L1mm.step",
+        "stl_file": "e_sg3_t_level3_L1mm.stl",
+        "step_bytes": 4633384,
+        "stl_bytes": 9878284
+      }
+    }
+  ],
+  "literature_scale_scenario": {
+    "reference": "Jiang et al., Science Advances 11, eadw6632 (2025)",
+    "reported_feature_size_nm": 150.0,
+    "reported_bulk_HEC_density_g_cm3": 4.95,
+    "warning": "Scale matching only. The published HEC result does not validate E-SG3 manufacturability or transfer its mechanical performance.",
+    "levels": [
+      {
+        "level": 1,
+        "target_member_diameter_nm": 150.0,
+        "outer_edge_um": 2.9999999999999996,
+        "member_length_um": 1.4999999999999998,
+        "member_radius_nm": 75.0,
+        "node_diameter_nm": 150.0,
+        "parent_tetrahedron_volume_um3": 3.181980515339463,
+        "solid_volume_um3": 0.19831521054067694,
+        "estimated_mass_pg_at_literature_HEC_density": 0.9816602921763509
+      },
+      {
+        "level": 2,
+        "target_member_diameter_nm": 150.0,
+        "outer_edge_um": 5.999999999999999,
+        "member_length_um": 1.4999999999999998,
+        "member_radius_nm": 75.0,
+        "node_diameter_nm": 150.0,
+        "parent_tetrahedron_volume_um3": 25.455844122715703,
+        "solid_volume_um3": 1.1186446002210835,
+        "estimated_mass_pg_at_literature_HEC_density": 5.537290771094363
+      },
+      {
+        "level": 3,
+        "target_member_diameter_nm": 150.0,
+        "outer_edge_um": 11.999999999999998,
+        "member_length_um": 1.4999999999999998,
+        "member_radius_nm": 75.0,
+        "node_diameter_nm": 150.0,
+        "parent_tetrahedron_volume_um3": 203.64675298172563,
+        "solid_volume_um3": 5.5766066684377495,
+        "estimated_mass_pg_at_literature_HEC_density": 27.604203008766863
+      }
+    ]
+  }
+}

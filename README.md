@@ -132,3 +132,17 @@ A first-pass one-dimensional acoustic study screens a hypothetical graded transi
 ![Normal-incidence reflected-energy screening](research/graded_interface/reflection_screening.svg)
 
 The screening compares a direct ceramic/backing interface with an eight-step logarithmic target profile. Reduced reflection means more wave energy is transmitted into the backing in this lossless model; it does **not** mean that the energy is absorbed. SEA is not calculated without an experimental compression curve and measured specimen density. See [`research/graded_interface/README.md`](research/graded_interface/README.md) for data provenance, equations, results and limitations. This is not a ballistic, shock, fracture, delamination or protective-performance prediction.
+
+## 10. Finite-radius geometry and beam-frame screening
+
+A finite-radius E-SG3-T reference geometry now supplements the ideal graph-rigidity audit. It uses cylindrical members with radius-to-member-length ratio 0.05, spherical node caps, Boolean union and clipping to the outer regular tetrahedron. CAD union relative densities are 6.232% (level 1), 4.394% (level 2) and 2.738% (level 3). These values apply only to the stated reference CAD geometry.
+
+Two mechanical screens are provided. The central-force axial model gives normalized directional stiffness ratios E_x/E = 0.0166608, 0.00416520 and 0.00104130 at levels 1–3. A separate rigid-jointed Euler–Bernoulli frame model, including axial extension, bending and torsion, gives E_x/E = 0.0170191, 0.00427174 and 0.00107012 for the same levels. Both are finite-cell reduced-order models, not continuum homogenization or measured material properties.
+
+![E-SG3 finite-radius geometry screening summary](research/sg3_geometry/sg3_geometry_summary.svg)
+
+![Axial-only versus rigid-jointed frame screening](research/sg3_geometry/beam_frame_summary.svg)
+
+See [finite-radius geometry](research/sg3_geometry/README.md), [beam-frame assumptions and results](research/sg3_geometry/README_beam_frame.md), [geometry results](research/sg3_geometry/results.json), [beam-frame results](research/sg3_geometry/beam_frame_results.json), and the [20% relative-density matching screen](research/sg3_geometry/density_match_screening.json). Optional CAD dependencies are listed in research/sg3_geometry/requirements-cad.txt. The reference STEP/STL files and 150 nm scale scenario are included in the research directory.
+
+Exact CAD union variants at 19.9604% and 20.0043% relative density were also generated for levels 1 and 2; level 3 remains unmatched. The 150 nm comparison is only a feature-size scenario informed by Jiang et al., *Science Advances* 11, eadw6632 (2025), DOI: [10.1126/sciadv.adw6632](https://doi.org/10.1126/sciadv.adw6632). Their 150 nm result refers to a feature/wall thickness in a different ceramic nanolattice, not a demonstrated E-SG3 strut.

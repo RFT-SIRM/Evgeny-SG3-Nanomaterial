@@ -1,0 +1,88 @@
+{
+  "title": "E-SG3-T CAD relative-density matching screen",
+  "status": "exact CAD union calculations for level 1 and 2 only; level 3 higher-radius Boolean union not completed",
+  "benchmark": {
+    "relative_density": 0.2,
+    "source": "Jiang et al., Science Advances 11, eadw6632 (2025)",
+    "interpretation": "The article's octet-truss relative density was designed at 0.20 and corrected after sintering. This is used as a volume-fraction comparison target only; the topology, material and process are different."
+  },
+  "geometry": {
+    "node_model": "spherical caps of radius equal to member radius",
+    "strut_model": "circular cylinders; Boolean union clipped to parent regular tetrahedron",
+    "alpha_definition": "member_radius / member_length",
+    "geometric_contact_limit_alpha": 0.35355339059327373,
+    "contact_limit_derivation": "half the minimum nonincident member-axis distance divided by member length"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "vertices_members": {
+        "vertices": 10,
+        "members": 24
+      },
+      "alpha_radius_over_member_length": 0.0945,
+      "member_diameter_over_member_length": 0.189,
+      "CAD_relative_density": 0.19960390187819668,
+      "absolute_density_match_error_percentage_points": -0.03960981218033288,
+      "relative_density_target_match_relative_error": -0.001980490609016644,
+      "CAD_solid_valid": true,
+      "CAD_single_connected_solid": true,
+      "fraction_of_geometric_contact_alpha_limit": 0.267286363288515,
+      "150nm_member_diameter_scale_scenario": {
+        "alpha": 0.0945,
+        "member_length_um": 0.7936507936507936,
+        "outer_edge_um": 1.5873015873015872,
+        "mass_pg_at_rho_4_95": 0.46660275426531944,
+        "parent_density_g_cm3_assumption": 4.95
+      },
+      "beam_frame_scenario_parent_E_GPa": 300,
+      "beam_frame_scenario_nu": 0.2,
+      "beam_frame_Eeff_over_Eparent_xyz": [
+        0.06388482410189456,
+        0.06388482410189454,
+        0.07602322871993394
+      ],
+      "beam_frame_Eeff_GPa_scenario_xyz": [
+        19.16544723056837,
+        19.16544723056836,
+        22.806968615980182
+      ],
+      "warning": "The 300 GPa / nu=0.20 material inputs are borrowed as a hypothetical scenario from the cited HEC paper; the rigid-jointed beam model does not mesh the spherical node cap solids."
+    },
+    {
+      "level": 2,
+      "vertices_members": {
+        "vertices": 34,
+        "members": 96
+      },
+      "alpha_radius_over_member_length": 0.11493,
+      "member_diameter_over_member_length": 0.22986,
+      "CAD_relative_density": 0.20004297863213163,
+      "absolute_density_match_error_percentage_points": 0.0042978632131623895,
+      "relative_density_target_match_relative_error": 0.00021489316065811948,
+      "CAD_solid_valid": true,
+      "CAD_single_connected_solid": true,
+      "fraction_of_geometric_contact_alpha_limit": 0.32507112944707967,
+      "150nm_member_diameter_scale_scenario": {
+        "alpha": 0.11493,
+        "member_length_um": 0.6525711302531976,
+        "outer_edge_um": 2.6102845210127903,
+        "mass_pg_at_rho_4_95": 2.075068751662463,
+        "parent_density_g_cm3_assumption": 4.95
+      },
+      "beam_frame_scenario_parent_E_GPa": 300,
+      "beam_frame_scenario_nu": 0.2,
+      "beam_frame_Eeff_over_Eparent_xyz": [
+        0.0247698955802283,
+        0.02476989558022837,
+        0.029372870730523838
+      ],
+      "beam_frame_Eeff_GPa_scenario_xyz": [
+        7.43096867406849,
+        7.43096867406851,
+        8.811861219157151
+      ],
+      "warning": "The 300 GPa / nu=0.20 material inputs are borrowed as a hypothetical scenario from the cited HEC paper; the rigid-jointed beam model does not mesh the spherical node cap solids."
+    }
+  ]
+}

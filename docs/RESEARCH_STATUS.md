@@ -39,3 +39,11 @@ E-SG3-T, E-SG3-S and E-SG3-I are research directions. The shell and interpenetra
 ## Publication boundary
 
 This public repository now includes the preliminary research note, rigidity script, numerical results, topology drawing and preliminary patent disclosure. Their publication date and contents should be recorded as public disclosures. The patent disclosure is not a patent application and does not establish a filing date.
+
+## Finite-radius geometry and mechanical screening (3 December 2026)
+
+A parameterised E-SG3-T reference solid was constructed for levels 1–3 from cylindrical members and spherical node caps, Boolean-unioned and clipped to the outer regular tetrahedron. With radius/member-length ratio alpha = 0.05, the CAD union relative densities are 6.232%, 4.394% and 2.738%. STEP round-trip and watertight STL mesh checks passed for the exported reference solids.
+
+Two independent reduced-order stiffness models are recorded: (1) a pin-jointed central-force axial-bar model and (2) a rigid-jointed Euler–Bernoulli frame model with axial extension, bending and torsion. Both use affine small-strain displacements at the four outer corners and static condensation of internal degrees of freedom. They are finite-cell model outputs, not periodic homogenization or measured material properties. The frame model omits explicit node solids and stress concentrations. Exact CAD density-matched variants near 20% were also calculated for levels 1 and 2; level 3 remains unmatched.
+
+A 150 nm feature-size scenario is included only as a scale reference to published ceramic nanolattice work. It does not establish E-SG3 manufacturability or transfer another material's constitutive properties. Strength, toughness, buckling, damage and fracture remain unestablished. The level-1 and level-2 20% geometry variants support a future matched-volume-fraction comparison; no such level-3 geometry is claimed.

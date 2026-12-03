@@ -12,6 +12,11 @@ This roadmap defines evidence gates. It does not claim that any gate has passed.
 
 ## Gate 1 — geometry and CAD
 
+- [x] Generate finite-radius E-SG3-T reference geometry for levels 1–3; calculate Boolean-union relative density and verify STEP/STL round trips for the stated reference geometry.
+- [x] Calculate graph clearances and run separate axial-truss and rigid-jointed beam-frame stiffness screens for the stated finite-cell boundary conditions.
+- [x] Generate CAD relative-density-matched variants near 20% for levels 1 and 2; level 3 remains unmatched.
+- [ ] Extend the exact 20% relative-density CAD match to level 3 and add manufacturing-tolerance sensitivity.
+
 - [ ] Export a watertight CAD representation of each approved candidate geometry.
 - [ ] Define member radii, node fillets, shell thicknesses, clearances and minimum feature size.
 - [ ] Verify self-intersection, local thickness, manufacturability and geometric convergence.
