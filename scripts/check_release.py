@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import json
 import sys
 
@@ -43,6 +44,12 @@ REQUIRED_FILES = (
     "research/sg3_geometry/tests/test_density_match_screening.py",
     ".github/workflows/ci.yml",
 )
+CHECKSUM_MANIFESTS = (
+    "SHA256SUMS",
+    "research/sg3_geometry/SHA256SUMS",
+    "research/sg3_geometry/beam_frame_SHA256SUMS",
+)
+
 REQUIRED_TEXT = {
     "docs/PRIOR_ART_GRAPH_COMPARISON.md": (
         "ebf24d55d30c06e7eb825636267d7dbb42fb4e7b",
@@ -69,8 +76,85 @@ REQUIRED_TEXT = {
 }
 
 
+def check_checksum_manifest(root: Path, relative: str) -> list[str]:
+    errors: list[str] = []
+    manifest = root / relative
+
+    if not manifest.is_file():
+        return [f"missing checksum manifest: {relative}"]
+
+    seen: set[str] = set()
+    try:
+        lines = manifest.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        return [f"cannot read checksum manifest {relative}: {exc}"]
+
+    for line_number, line in enumerate(lines, start=1):
+        if not line:
+            continue
+
+        parts = line.split("  ", 1)
+        if len(parts) != 2:
+            errors.append(
+                f"{relative}:{line_number}: malformed checksum entry"
+            )
+            continue
+
+        expected, declared_path = parts
+        if len(expected) != 64 or any(
+            char not in "0123456789abcdef" for char in expected
+        ):
+            errors.append(
+                f"{relative}:{line_number}: invalid SHA-256 value"
+            )
+            continue
+
+        target_path = Path(declared_path.removeprefix("./"))
+        if target_path.is_absolute():
+            errors.append(
+                f"{relative}:{line_number}: absolute path is not allowed"
+            )
+            continue
+
+        try:
+            target = (root / target_path).resolve()
+            target.relative_to(root.resolve())
+        except (OSError, ValueError):
+            errors.append(
+                f"{relative}:{line_number}: path escapes repository"
+            )
+            continue
+
+        key = target_path.as_posix()
+        if key in seen:
+            errors.append(
+                f"{relative}:{line_number}: duplicate path {key}"
+            )
+            continue
+        seen.add(key)
+
+        if not target.is_file():
+            errors.append(
+                f"{relative}:{line_number}: missing file {key}"
+            )
+            continue
+
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual != expected:
+            errors.append(
+                f"{relative}:{line_number}: SHA-256 mismatch for {key}"
+            )
+
+    if not seen:
+        errors.append(f"empty checksum manifest: {relative}")
+
+    return errors
+
+
 def check_repository(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
+    for manifest in CHECKSUM_MANIFESTS:
+        errors.extend(check_checksum_manifest(root, manifest))
     for relative in REQUIRED_FILES:
         if not (root / relative).is_file():
             errors.append(f"missing required file: {relative}")
