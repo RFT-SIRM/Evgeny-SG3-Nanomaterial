@@ -2,7 +2,7 @@
 
 **A research programme in three-dimensional architected materials**  
 **Project code:** E-SG3  
-**Current stage:** graph-based kinematic study; material design and experimental validation remain open.
+**Current stage:** graph rigidity, finite-radius reference CAD and reduced-order beam-frame screening completed for stated cases; full continuum validation and experimental material qualification remain open.
 
 [![CI](https://github.com/RFT-SIRM/Evgeny-SG3-Nanomaterial/actions/workflows/ci.yml/badge.svg)](https://github.com/RFT-SIRM/Evgeny-SG3-Nanomaterial/actions/workflows/ci.yml)
 [![BUSL-1.1](https://img.shields.io/badge/licence-BUSL--1.1-blue)](LICENSE)
@@ -10,7 +10,7 @@
 
 E-SG3 investigates whether the three-dimensional Sierpiński-tetrahedron graph can provide the geometric basis for a mechanically useful ceramic or carbon nanolattice. The initial design directions are a tetrahedral framework, a shell-reinforced version and an interpenetrating version.
 
-> **Evidence boundary.** The results currently in this repository concern graph geometry and the kinematics of an ideal pin-jointed bar framework. They are not finite-element predictions, measured material properties, fracture or fatigue results, or proof of manufacturability. No new chemical element, chemical composition, fabricated specimen or superior material performance is claimed.
+> **Evidence boundary.** This repository contains (i) graph-theoretic and ideal pin-jointed rigidity checks, (ii) finite-radius reference CAD with recorded STEP/STL exchange checks, (iii) a reduced-order Euler–Bernoulli beam-frame finite-element screen, and (iv) a separate one-dimensional lossless acoustic transfer-matrix screen. The beam-frame results are finite-cell calculations under stated boundary conditions, not mesh-converged solid/shell continuum FEM, periodic homogenization, measured material properties, fracture/fatigue predictions or proof of manufacturability. No new chemical element or composition, fabricated E-SG3 specimen, or superior material performance is claimed.
 
 ![Level-one SG3 tetrahedral topology](research/sg3_rigidity/sg3_level1_topology.svg)
 
@@ -67,7 +67,10 @@ The next meaningful numerical comparison is against established octet and Diamon
 | `research/sg3_rigidity/sg3_isostatic_rigidity.py` | SG3 construction, coordinates and rigidity-matrix calculation |
 | `research/sg3_rigidity/sg3_rigidity_results.json` | Recorded numerical and exact-symbolic results |
 | `research/sg3_rigidity/sg3_level1_topology.svg` | Level-one topology drawing |
-| `research/sg3_rigidity/tests/` | Mechanical regression tests |
+| `research/sg3_rigidity/tests/` | Mechanical and prior-art-comparator regression tests |
+| `research/sg3_rigidity/compare_prior_art_graph.py` | Coordinate/connectivity comparison against the public level-3 Sierpiński truss dataset |
+| `research/sg3_rigidity/prior_art_graph_comparison_results.json` | Recorded graph-identity and source-data rigidity comparison |
+| `docs/PRIOR_ART_GRAPH_COMPARISON.md` | Detailed source chronology, comparison method and evidence boundary |
 | `docs/RESEARCH_STATUS.md` | Current evidence and open questions |
 | `docs/VALIDATION_ROADMAP.md` | Proposed CAD, FEM, materials and experimental gates |
 | `docs/PRIOR_PUBLIC_DISCLOSURES.md` | Known earlier public disclosures and chronology |
@@ -118,7 +121,7 @@ These projects provide mathematical and computational context. Their theorems do
 
 ## 8. Research status
 
-E-SG3 is currently a **preliminary computational research concept**. No specimen has been fabricated or measured. No finite-element qualification, patent application number, filing date or granted patent is asserted. The recommended next gate is a dimensioned CAD model followed by mesh-converged mechanical comparisons at matched relative density.
+E-SG3 is a **preliminary computational research programme** with graph-rigidity checks, finite-radius reference CAD and reduced-order frame/acoustic screens. No specimen has been fabricated or measured. No mesh-converged solid/shell continuum qualification, material failure validation, patent application number, filing date or granted patent is asserted. The immediate engineering gate is validated, dimensioned candidate CAD followed by mesh-converged continuum comparisons at matched relative density. The base level-3 graph itself is prior art: the authors' public dataset dated 18 December 2025 has been shown to match all 130 nodes and 384 edges of our (SG_3(3)) construction. See [the exact graph comparison](docs/PRIOR_ART_GRAPH_COMPARISON.md).
 
 For citation details, see [`CITATION.cff`](CITATION.cff). For the sequence of project changes, see [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -146,3 +149,10 @@ Two mechanical screens are provided. The central-force axial model gives normali
 See [finite-radius geometry](research/sg3_geometry/README.md), [beam-frame assumptions and results](research/sg3_geometry/README_beam_frame.md), [geometry results](research/sg3_geometry/results.json), [beam-frame results](research/sg3_geometry/beam_frame_results.json), and the [20% relative-density matching screen](research/sg3_geometry/density_match_screening.json). Optional CAD dependencies are listed in research/sg3_geometry/requirements-cad.txt. The reference STEP/STL files and 150 nm scale scenario are included in the research directory.
 
 Exact CAD union variants at 19.9604% and 20.0043% relative density were also generated for levels 1 and 2; level 3 remains unmatched. The 150 nm comparison is only a feature-size scenario informed by Jiang et al., *Science Advances* 11, eadw6632 (2025), DOI: [10.1126/sciadv.adw6632](https://doi.org/10.1126/sciadv.adw6632). Their 150 nm result refers to a feature/wall thickness in a different ceramic nanolattice, not a demonstrated E-SG3 strut.
+
+
+## 11. Prior-art geometry comparison
+
+An external public dataset for a Sierpiński tetrahedral truss predates this project. The authors' MATLAB data file was added to the public `Symmetric-Truss-Geometry-Data` repository on 18 December 2025; the associated Sun–Khandelwal structural eigenmode-optimisation paper was published online on 8 September 2026. Our reproducible comparison finds the same level-3 geometry and connectivity after rigid alignment, uniform scaling and node relabelling: 130/130 nodes, 384/384 undirected edges, zero edge-set difference, and a maximum coordinate residual of approximately (6.7\times10^{-12}) cm. The source data's own central-force rigidity matrix also has numerical rank 384 and six rigid-body modes.
+
+This result excludes novelty claims over the base level-3 graph and its first structural-vibration use. It does **not** show that the cited paper derived the SU(2)-valued graph operator or Evgeny-Theorem's trace-moment identities. The structural eigenmode problem and the SU(2) graph-connection problem are mathematically distinct. The distinction, source hashes, reproduction command and limitations are recorded in [PRIOR_ART_GRAPH_COMPARISON.md](docs/PRIOR_ART_GRAPH_COMPARISON.md). The comparison does not constitute a worldwide prior-art search or a legal patentability opinion.
