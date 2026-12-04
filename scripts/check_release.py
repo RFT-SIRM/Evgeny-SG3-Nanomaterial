@@ -10,12 +10,16 @@ REQUIRED_FILES = (
     "README.md", "LICENSE", "PATENTS.md", "IP_AND_LICENSING.md",
     "THIRD_PARTY_NOTICES.md", "CITATION.cff", "CHANGELOG.md",
     "docs/RESEARCH_STATUS.md", "docs/VALIDATION_ROADMAP.md",
-    "docs/PRIOR_PUBLIC_DISCLOSURES.md", "patent/PATENT_DISCLOSURE_DRAFT_NOT_FILED.md",
+    "docs/PRIOR_PUBLIC_DISCLOSURES.md", "docs/PRIOR_ART_GRAPH_COMPARISON.md",
+    "patent/PATENT_DISCLOSURE_DRAFT_NOT_FILED.md",
     "patent/COUNSEL_REVIEW.md", "research/SG3_NANOLATTICE_RESEARCH_NOTE.md",
     "research/sg3_rigidity/sg3_isostatic_rigidity.py",
     "research/sg3_rigidity/sg3_rigidity_results.json",
     "research/sg3_rigidity/sg3_level1_topology.svg",
     "research/sg3_rigidity/tests/test_rigidity_audit.py",
+    "research/sg3_rigidity/compare_prior_art_graph.py",
+    "research/sg3_rigidity/prior_art_graph_comparison_results.json",
+    "research/sg3_rigidity/tests/test_prior_art_graph_comparison.py",
     "research/graded_interface/README.md",
     "research/graded_interface/layered_impedance.py",
     "research/graded_interface/results.json",
@@ -39,6 +43,11 @@ REQUIRED_FILES = (
     ".github/workflows/ci.yml",
 )
 REQUIRED_TEXT = {
+    "docs/PRIOR_ART_GRAPH_COMPARISON.md": (
+        "ebf24d55d30c06e7eb825636267d7dbb42fb4e7b",
+        "identical_geometry_and_connectivity",
+        "10.1007/s00158-026-04410-x",
+    ),
     "LICENSE": (
         "Business Source License 1.1", "Additional Use Grant: None",
         "Change Date: December 3, 2030",
