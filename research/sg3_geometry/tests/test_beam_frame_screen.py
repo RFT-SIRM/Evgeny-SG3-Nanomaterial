@@ -37,6 +37,16 @@ def test_beam_frame_stiffness_exceeds_axial_only_reference():
         )
 
 
+
+def test_default_poisson_ratio_matches_recorded_reference():
+    default = frame_corner_stiffness(2, alpha=0.05)
+    explicit = frame_corner_stiffness(2, alpha=0.05, poisson_ratio=0.20)
+
+    assert default["parent_poisson_ratio"] == pytest.approx(0.20)
+    np.testing.assert_allclose(
+        default["C_over_E"], explicit["C_over_E"], rtol=0, atol=1e-14
+    )
+
 def test_parent_poisson_ratio_sensitivity_is_small_in_selected_range():
     low = frame_corner_stiffness(2, alpha=0.05, poisson_ratio=0.20)
     high = frame_corner_stiffness(2, alpha=0.05, poisson_ratio=0.35)

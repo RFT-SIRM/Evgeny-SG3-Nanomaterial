@@ -137,7 +137,7 @@ def affine_corner_strain_map(points: np.ndarray, corner_ids: list[int]) -> np.nd
 def frame_corner_stiffness(
     level: int,
     alpha: float = 0.05,
-    poisson_ratio: float = 0.25,
+    poisson_ratio: float = 0.20,
 ) -> dict:
     """Assemble frame network and statically condense to four outer corners."""
     vertices, edges = build_sg3(level)
@@ -225,7 +225,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--levels", type=int, nargs="+", default=[1, 2, 3])
     parser.add_argument("--alpha", type=float, default=0.05)
-    parser.add_argument("--poisson-ratio", type=float, default=0.25)
+    parser.add_argument("--poisson-ratio", type=float, default=0.20)
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("beam_frame_results.json"))
     args = parser.parse_args()
     results = {
