@@ -40,7 +40,7 @@ E-SG3-T, E-SG3-S and E-SG3-I are research directions. The shell and interpenetra
 
 ## Publication boundary
 
-This public repository includes the preliminary research note, rigidity scripts and results, topology drawing, finite-radius reference CAD and beam-frame screening, graded-interface screen, and preliminary patent disclosure. The exact level-3 graph comparison and external-source chronology are recorded in [PRIOR_ART_GRAPH_COMPARISON.md](PRIOR_ART_GRAPH_COMPARISON.md) and [PRIOR_PUBLIC_DISCLOSURES.md](PRIOR_PUBLIC_DISCLOSURES.md). The patent disclosure is not a patent application and does not establish a filing date.
+This public repository includes the preliminary research note, rigidity script, numerical results, topology drawing, finite-radius reference CAD and beam-frame screening, graded-interface screen, and preliminary patent disclosure. Additional rigidity and prior-art comparison scripts and tests are included in the research directories. The exact level-3 graph comparison and external-source chronology are recorded in [PRIOR_ART_GRAPH_COMPARISON.md](PRIOR_ART_GRAPH_COMPARISON.md) and [PRIOR_PUBLIC_DISCLOSURES.md](PRIOR_PUBLIC_DISCLOSURES.md). The patent disclosure is not a patent application and does not establish a filing date.
 
 ## Finite-radius geometry and mechanical screening (3 December 2026)
 
