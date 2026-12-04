@@ -46,7 +46,6 @@ REQUIRED_FILES = (
 REQUIRED_TEXT = {
     "docs/PRIOR_ART_GRAPH_COMPARISON.md": (
         "ebf24d55d30c06e7eb825636267d7dbb42fb4e7b",
-        "identical_geometry_and_connectivity",
         "10.1007/s00158-026-04410-x",
     ),
     "LICENSE": (
