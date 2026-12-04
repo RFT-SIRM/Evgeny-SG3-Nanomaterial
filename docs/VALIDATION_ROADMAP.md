@@ -5,6 +5,7 @@ This roadmap defines evidence gates. It does not claim that any gate has passed.
 ## Gate 0 — research and rights baseline
 
 - [x] Identify the public SG3 graph and related mathematical/QPU source repositories.
+- [x] Compare the level-3 recursive graph against the earlier public Sierpiński tetrahedral truss dataset: all 130 nodes and 384 undirected edges match after coordinate alignment, scaling and node relabelling; record the base graph as prior art.
 - [x] Record the current evidence boundary and known prior public disclosures.
 - [x] Establish BUSL-1.1 parameters and a separate patent-rights notice.
 - [ ] Complete inventorship, ownership and chain-of-title review with counsel.
@@ -28,8 +29,8 @@ This roadmap defines evidence gates. It does not claim that any gate has passed.
 - [ ] Homogenize directional effective density, stiffness, wave speed and attenuation from an actual finite-radius E-SG3 geometry.
 - [ ] Replace the small-strain UHMWPE proxy with measured dynamic properties for the selected backing grade and layup.
 
-- [ ] Validate element types and boundary conditions on simple reference structures.
-- [ ] Run mesh-convergence checks for linear elasticity.
+- [ ] Independently validate element types and boundary conditions against analytical/simple reference structures; existing beam-frame regression tests are implementation checks, not independent validation.
+- [ ] Run mesh-convergence checks for linear elasticity using a solid/shell continuum model; the existing Euler–Bernoulli beam-frame screen is reduced-order and does not satisfy this gate.
 - [ ] Include geometric nonlinearity, imperfections and local buckling.
 - [ ] Add a calibrated material constitutive law and a fracture/damage model.
 - [ ] Quantify sensitivity to member diameter, node geometry and material scatter.
