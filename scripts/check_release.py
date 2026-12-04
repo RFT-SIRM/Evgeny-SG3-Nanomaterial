@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +92,41 @@ def check_repository(root: Path = ROOT) -> list[str]:
             errors.append("LICENSE: expected parameter heading and operative licence heading")
         if "Additional Use Grant: None" not in content:
             errors.append("LICENSE: no Additional Use Grant must be explicit")
+
+    # Freeze the externally reproduced geometry comparison as a release-integrity datum.
+    result_path = root / "research/sg3_rigidity/prior_art_graph_comparison_results.json"
+    if result_path.is_file():
+        try:
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid prior-art comparison JSON: {exc}")
+        else:
+            expected = {
+                "level": 3,
+                "generated_vertex_count": 130,
+                "source_vertex_count": 130,
+                "generated_edge_count": 384,
+                "source_edge_count": 384,
+                "edge_set_symmetric_difference_count": 0,
+                "source_rigidity_matrix_shape": [384, 390],
+                "source_rigidity_matrix_numerical_rank": 384,
+                "source_rigidity_matrix_right_nullity": 6,
+                "source_file_sha256": "c28f8feffedbd513ec14dddd3fa13a0fe83026583d3e38b81ef30a351881ade6",
+                "coordinates_congruent_up_to_rigid_transform_and_scale": True,
+                "edges_identical_after_node_mapping": True,
+                "identical_geometry_and_connectivity": True,
+                "source_has_only_six_rigid_body_modes": True,
+            }
+            for key, value in expected.items():
+                if result.get(key) != value:
+                    errors.append(
+                        f"prior-art comparison result mismatch: {key} "
+                        f"(expected {value!r}, got {result.get(key)!r})"
+                    )
+            if result.get("coordinate_max_residual_source_units", float("inf")) > result.get(
+                "coordinate_tolerance_source_units", -1.0
+            ):
+                errors.append("prior-art comparison coordinate residual exceeds tolerance")
 
     # Keep workstation metadata and confidential path names out of the public tree.
     forbidden_names = {".ds_store", "thumbs.db"}
