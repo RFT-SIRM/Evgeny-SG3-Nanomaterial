@@ -18,7 +18,7 @@ A lightweight three-dimensional lattice can be kinematically rigid while remaini
 
 ## 3. Existing public baseline and excluded subject matter
 
-The recursive SG3 graph, its level counts, ideal coordinates and related graph-operator models are already available in the public RFT-SIRM repositories listed in [`../docs/PRIOR_PUBLIC_DISCLOSURES.md`](../docs/PRIOR_PUBLIC_DISCLOSURES.md). This draft does not claim invention of:
+The recursive SG3 graph, its level counts, ideal coordinates and related graph-operator models are already available in public sources. In particular, the authors' `SierpińskiTetrahedralTruss_Data.mat` dataset was publicly added on 18 December 2025. Our numerical coordinate/connectivity comparison finds the same level-3 graph: all 130 nodes match after rigid alignment and uniform scaling, and all 384 undirected edges are identical. Sun and Khandelwal's structural eigenmode paper was published online on 8 September 2026 and studies this Sierpiński tetrahedral truss as a conventional axial-member structure. See [`../docs/PRIOR_ART_GRAPH_COMPARISON.md`](../docs/PRIOR_ART_GRAPH_COMPARISON.md) and [`../docs/PRIOR_PUBLIC_DISCLOSURES.md`](../docs/PRIOR_PUBLIC_DISCLOSURES.md). This draft does not claim invention of:
 
 - the Sierpiński tetrahedron or its recursive graph;
 - the known vertex/edge/cell counts or public coordinate construction;
@@ -89,6 +89,8 @@ The current figures do not disclose a completed shell or interpenetrating embodi
 
 ## 8. Public disclosure and filing chronology
 
+- 18 December 2025: public coordinate/connectivity data for the Sierpiński tetrahedral truss added to the authors' `Symmetric-Truss-Geometry-Data` repository.
+- 8 September 2026: Sun–Khandelwal structural eigenmode classification/optimisation paper published online, using the same level-3 truss topology.
 - 1 December 2026: SG3 graph construction disclosed in `RFT-SIRM/Evgeny-Theorem` (commit recorded in the prior-disclosure register).
 - 2 December 2026: SG3 QPU graph implementation disclosed in `RFT-SIRM/RFT-QPU-Sierpinski`.
 - 3 December 2026: SG3 trace-defect materials disclosed/updated in `RFT-SIRM/Evgeny-Theorem`.
