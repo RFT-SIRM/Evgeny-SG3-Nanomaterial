@@ -1,0 +1,43 @@
+{
+  "all_nodes_matched_uniquely": true,
+  "comparison": "recursive SG3 graph against third-party coordinate/connectivity data",
+  "coordinate_max_residual_source_units": 6.6630574392968825e-12,
+  "coordinate_mean_residual_source_units": 2.1874428228896428e-12,
+  "coordinate_tolerance_source_units": 0.0000024494897427831767,
+  "coordinates_congruent_up_to_rigid_transform_and_scale": true,
+  "corner_alignment_rms_source_units": 2.767840806837979e-12,
+  "corner_permutation_source_order": [
+    1,
+    0,
+    3,
+    2
+  ],
+  "edge_set_symmetric_difference_count": 0,
+  "edges_identical_after_node_mapping": true,
+  "generated_edge_count": 384,
+  "generated_vertex_count": 130,
+  "identical_geometry_and_connectivity": true,
+  "level": 3,
+  "source_edge_count": 384,
+  "source_file": "SierpińskiTetrahedralTruss_Data.mat",
+  "source_file_sha256": "c28f8feffedbd513ec14dddd3fa13a0fe83026583d3e38b81ef30a351881ade6",
+  "source_fixed_corner_node_indices_zero_based": [
+    3,
+    47,
+    84,
+    127
+  ],
+  "source_has_only_six_rigid_body_modes": true,
+  "source_median_edge_length": 244.94897427831765,
+  "source_rigidity_matrix_nonrigid_condition_number": 18.451279082561474,
+  "source_rigidity_matrix_numerical_rank": 384,
+  "source_rigidity_matrix_right_nullity": 6,
+  "source_rigidity_matrix_shape": [
+    384,
+    390
+  ],
+  "source_rigidity_matrix_smallest_singular_value": 0.1283490804461323,
+  "source_vertex_count": 130,
+  "uniform_scale_source_units_per_generated_unit": 1959.5917942265412,
+  "local_file_used_for_reproduction": "SierpinskiTetrahedralTruss_Data.mat"
+}

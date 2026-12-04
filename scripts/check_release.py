@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,12 +11,16 @@ REQUIRED_FILES = (
     "README.md", "LICENSE", "PATENTS.md", "IP_AND_LICENSING.md",
     "THIRD_PARTY_NOTICES.md", "CITATION.cff", "CHANGELOG.md",
     "docs/RESEARCH_STATUS.md", "docs/VALIDATION_ROADMAP.md",
-    "docs/PRIOR_PUBLIC_DISCLOSURES.md", "patent/PATENT_DISCLOSURE_DRAFT_NOT_FILED.md",
+    "docs/PRIOR_PUBLIC_DISCLOSURES.md", "docs/PRIOR_ART_GRAPH_COMPARISON.md",
+    "patent/PATENT_DISCLOSURE_DRAFT_NOT_FILED.md",
     "patent/COUNSEL_REVIEW.md", "research/SG3_NANOLATTICE_RESEARCH_NOTE.md",
     "research/sg3_rigidity/sg3_isostatic_rigidity.py",
     "research/sg3_rigidity/sg3_rigidity_results.json",
     "research/sg3_rigidity/sg3_level1_topology.svg",
     "research/sg3_rigidity/tests/test_rigidity_audit.py",
+    "research/sg3_rigidity/compare_prior_art_graph.py",
+    "research/sg3_rigidity/prior_art_graph_comparison_results.json",
+    "research/sg3_rigidity/tests/test_prior_art_graph_comparison.py",
     "research/graded_interface/README.md",
     "research/graded_interface/layered_impedance.py",
     "research/graded_interface/results.json",
@@ -39,6 +44,10 @@ REQUIRED_FILES = (
     ".github/workflows/ci.yml",
 )
 REQUIRED_TEXT = {
+    "docs/PRIOR_ART_GRAPH_COMPARISON.md": (
+        "ebf24d55d30c06e7eb825636267d7dbb42fb4e7b",
+        "10.1007/s00158-026-04410-x",
+    ),
     "LICENSE": (
         "Business Source License 1.1", "Additional Use Grant: None",
         "Change Date: December 3, 2030",
@@ -82,6 +91,41 @@ def check_repository(root: Path = ROOT) -> list[str]:
             errors.append("LICENSE: expected parameter heading and operative licence heading")
         if "Additional Use Grant: None" not in content:
             errors.append("LICENSE: no Additional Use Grant must be explicit")
+
+    # Freeze the externally reproduced geometry comparison as a release-integrity datum.
+    result_path = root / "research/sg3_rigidity/prior_art_graph_comparison_results.json"
+    if result_path.is_file():
+        try:
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid prior-art comparison JSON: {exc}")
+        else:
+            expected = {
+                "level": 3,
+                "generated_vertex_count": 130,
+                "source_vertex_count": 130,
+                "generated_edge_count": 384,
+                "source_edge_count": 384,
+                "edge_set_symmetric_difference_count": 0,
+                "source_rigidity_matrix_shape": [384, 390],
+                "source_rigidity_matrix_numerical_rank": 384,
+                "source_rigidity_matrix_right_nullity": 6,
+                "source_file_sha256": "c28f8feffedbd513ec14dddd3fa13a0fe83026583d3e38b81ef30a351881ade6",
+                "coordinates_congruent_up_to_rigid_transform_and_scale": True,
+                "edges_identical_after_node_mapping": True,
+                "identical_geometry_and_connectivity": True,
+                "source_has_only_six_rigid_body_modes": True,
+            }
+            for key, value in expected.items():
+                if result.get(key) != value:
+                    errors.append(
+                        f"prior-art comparison result mismatch: {key} "
+                        f"(expected {value!r}, got {result.get(key)!r})"
+                    )
+            if result.get("coordinate_max_residual_source_units", float("inf")) > result.get(
+                "coordinate_tolerance_source_units", -1.0
+            ):
+                errors.append("prior-art comparison coordinate residual exceeds tolerance")
 
     # Keep workstation metadata and confidential path names out of the public tree.
     forbidden_names = {".ds_store", "thumbs.db"}
