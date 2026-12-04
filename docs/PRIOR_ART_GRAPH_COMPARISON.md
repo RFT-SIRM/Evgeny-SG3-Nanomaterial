@@ -36,7 +36,7 @@ The geometry dataset is publicly dated before the article and before the Decembe
 
 The prior-art result must be stated narrowly and accurately:
 
-- **What is shared:** the level-3 three-dimensional Sierpiński-tetrahedral graph, its straight-member embedding and the corresponding connectivity. The same 130-node, 384-member topology was already present in the public dataset, and the paper uses it as a structural vibration example. This project must not claim invention of that graph or the first structural-vibration use of it.
+- **What is shared:** the level-3 three-dimensional Sierpiński-tetrahedral graph, its straight-member embedding and the corresponding connectivity. The same 130-node, 384-member topology was already present in the public dataset, and the paper uses it as a structural vibration example. This project must not claim invention of that graph or the structural-vibration use documented in the cited paper.
 - **What the paper studies:** a conventional structural stiffness/mass eigenproblem, group-representation classification of Td-symmetric modes and optimisation of repeated natural frequencies. It is not an SU(2)-valued graph connection trace-moment calculation.
 - **What the paper does not establish in the inspected source:** the dimension-parametric SG_d(m) SU(2) trace identities in Evgeny-Theorem, their written combinatorial proofs, their Lean-checked count lemmas, or the finite-radius E-SG3 CAD and reduced-order mechanical screening package.
 - **What our theorem does not establish:** elastic modulus, strength, toughness, buckling load, fatigue life, energy absorption or manufacturability. The mechanical models in this repository require their own assumptions, validation and evidence.
