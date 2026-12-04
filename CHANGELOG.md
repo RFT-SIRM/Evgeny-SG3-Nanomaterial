@@ -2,6 +2,15 @@
 
 All notable project-publication changes are recorded here.
 
+## 0.5.0 — 2026-12-04
+
+- Add a reproducible coordinate/connectivity comparison between recursive SG3 level 3 and the authors' public Sierpiński tetrahedral truss dataset.
+- Record the 130-node / 384-edge exact match, source-data SHA-256 and independent numerical rigidity-matrix rank calculation.
+- Record the 18 December 2025 data disclosure and 8 September 2026 structural eigenmode paper; narrow novelty statements for the base graph.
+- Clarify that the Euler–Bernoulli beam-frame calculation is a reduced-order beam finite-element screen, not solid/shell continuum qualification.
+- Correct research-status and validation-roadmap statements to distinguish existing finite-radius reference CAD from unfinished manufacturing-ready geometry and physical validation.
+- Extend release-integrity checks to validate the prior-art report, recorded numerical results, comparator and tests.
+
 ## 0.4.0 — 2026-12-03
 
 - Add finite-radius E-SG3-T reference CAD modelling for levels 1–3 using cylindrical members, spherical node caps, Boolean union and tetrahedron clipping.
